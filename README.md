@@ -1,9 +1,16 @@
-# KGM Bolu – Kamera yüksekliği denemeleri
+# Kavşak kamerası direk yüksekliği – KGM Bolu
 
-Drone (DJI Mini 5 Pro) ile 8–13 m arası kamera yüksekliklerinin denendiği uçuşların etkileşimli haritası.
-Plandaki bir uçuş noktasına tıklayınca o çekim; yükseklik, yön ve kamera eğimi bilgileriyle oynatılır.
+KGM Bolu kavşaklarına kurulacak trafik kameraları için en uygun direk yüksekliğinin (8–13 m) belirlenmesi.
+Drone ile her kavşakta farklı yüksekliklerde sabit uçuş yapılarak kameranın trafiği ne kadar uzağa kadar
+görebildiği kaydedildi. Etkileşimli harita, her deneme noktasını yükseklik, yön ve kamera eğimi bilgileriyle
+birlikte gösterir ve ilgili çekimi oynatır.
 
-- Organize Sanayi kavşağı: 26 Kasım 2026 uçuşları (15 sabit uçuş, 7,4–30 m)
-- Bolu – Abant ve Düzce – Kaynaşlı: henüz uçulmadı (sinyal planları)
+**Site:** https://cheerios-design.github.io/kavsak-kamera-yuksekligi/
+
+| Kavşak | Durum |
+|---|---|
+| Bolu Organize Sanayi Bölgesi (D-100) | 26 Kasım 2026 – 15 deneme, 7,4–30 m |
+| Bolu – Abant | Henüz uçulmadı |
+| Düzce – Kaynaşlı Merkez | Henüz uçulmadı |
 
 Yol düzeni © OpenStreetMap katkıda bulunanlar (ODbL).
