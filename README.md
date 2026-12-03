@@ -10,7 +10,7 @@ birlikte gösterir ve ilgili çekimi oynatır.
 | Kavşak | Durum |
 |---|---|
 | Bolu Organize Sanayi Bölgesi (D-100) | 26 Kasım 2026 – 15 deneme, 7,4–30 m |
-| Bolu – Abant | Henüz uçulmadı |
+| Bolu – Abant | 1 Aralık 2026 – 30 deneme, 8–15 m (2 tırmanış, 1 adet 102 m hava fotoğrafı) |
 | Düzce – Kaynaşlı Merkez | Henüz uçulmadı |
 
 Yol düzeni © OpenStreetMap katkıda bulunanlar (ODbL).
