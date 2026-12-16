@@ -11,6 +11,6 @@ birlikte gösterir ve ilgili çekimi oynatır.
 |---|---|
 | Bolu Organize Sanayi Bölgesi (D-100) | 26 Kasım 2026 – 15 deneme, 7,4–30 m |
 | Bolu – Abant | 1 Aralık 2026 – 30 deneme, 8–15 m (2 tırmanış, 1 adet 102 m hava fotoğrafı) |
-| Düzce – Kaynaşlı Merkez | Henüz uçulmadı |
+| Düzce – Kaynaşlı Merkez | 14 Aralık 2026 – 7 noktada 8 / 10 / 12 / 14,5 m’de 360° tur (25 kayıt), 1 adet 116 m hava fotoğrafı; aynı yön–farklı yükseklik karşılaştırması |
 
 Yol düzeni © OpenStreetMap katkıda bulunanlar (ODbL).
