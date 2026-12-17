@@ -1,4 +1,4 @@
-# Kavşak kamerası direk yüksekliği – KGM Bolu
+# Kavşak Kamera Direği Yükseklik Çalışması – KGM Bolu
 
 KGM Bolu kavşaklarına kurulacak trafik kameraları için en uygun direk yüksekliğinin (8–13 m) belirlenmesi.
 Drone ile her kavşakta farklı yüksekliklerde sabit uçuş yapılarak kameranın trafiği ne kadar uzağa kadar
