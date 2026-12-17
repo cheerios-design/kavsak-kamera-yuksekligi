@@ -5,6 +5,8 @@ Drone ile her kavşakta farklı yüksekliklerde sabit uçuş yapılarak kameran�
 görebildiği kaydedildi. Etkileşimli harita, her deneme noktasını yükseklik, yön ve kamera eğimi bilgileriyle
 birlikte gösterir ve ilgili çekimi oynatır.
 
+**Excel:** sayfadaki “Excel olarak indir” düğmesi; özet, tüm çekimler, yükseklik karşılaştırma kareleri ve saniyelik telemetri.
+
 **Site:** https://cheerios-design.github.io/kavsak-kamera-yuksekligi/
 
 | Kavşak | Durum |

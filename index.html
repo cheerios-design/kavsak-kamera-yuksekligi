@@ -32,9 +32,11 @@ a{color:light-dark(#b34d04,#ff9a4d)}
 .rh img{width:52px;height:52px;flex:none}
 .rh h1{font-size:clamp(20px,2.4vw,28px);line-height:1.15;margin:0;font-weight:700}
 .rh p{margin:2px 0 0;color:#c9c8c2;font-size:14px}
+.dl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:8px;background:var(--kgm);color:var(--blk)!important;text-decoration:none;font:700 14px Roboto,sans-serif;white-space:nowrap;flex:none}.dl svg{width:18px;height:18px}.dl:hover{background:#ff7a1f}
+.dlmsg{position:fixed;right:16px;bottom:16px;background:var(--blk);color:#fff;padding:10px 14px;border-radius:8px;font-size:14px;z-index:40;display:none}.dlmsg.on{display:block}
 .rh .meta{margin-left:auto;text-align:right;font-size:13px;color:#c9c8c2;white-space:nowrap}
 .rh .meta b{display:block;color:#fff;font:700 15px Roboto,sans-serif}
-@media(max-width:700px){.rh .meta{display:none}.rh img{width:40px;height:40px}}
+@media(max-width:700px){.rh .meta{display:none}.rh .in{flex-wrap:wrap;gap:12px}.rh .in>div{flex:1 1 0}.dl{flex-basis:100%;justify-content:center}.rh img{width:40px;height:40px}}
 
 /* shell */
 .shell{max-width:1500px;margin:auto;padding:16px max(2.5vw,14px) 40px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
@@ -165,6 +167,8 @@ details.tbl[open]>summary::after{content:"Gizle"}
     <p>Drone ile görüş mesafesi denemeleri · Ara rapor</p>
   </div>
   <div class="meta"><b>KGM Bolu</b>Kasım – Aralık 2026</div>
+  <a class="dl" id="xlsx" href="KGM_Kavsak_Kamera_Yukseklik_Calismasi.xlsx" download="KGM_Kavsak_Kamera_Yukseklik_Calismasi.xlsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Excel olarak indir</span></a>
+  <span class="dlmsg" id="dlmsg" role="status"></span>
 </div></header>
 
 <div class="shell">
@@ -433,6 +437,13 @@ $('openp').addEventListener('click',()=>{side.classList.add('open');scrim=docume
 $('colbtn').addEventListener('click',()=>{if(mq.matches){closeDrawer();return}const c=!side.classList.contains('col');side.classList.toggle('col',c);$('colbtn').setAttribute('aria-expanded',!c);$('colbtn').setAttribute('aria-label',c?'Paneli genişlet':'Paneli daralt');try{localStorage.setItem('kgm-col',c?'1':'0')}catch(_){};requestAnimationFrame(drawMap)});
 try{if(localStorage.getItem('kgm-col')==='1'&&!mq.matches){side.classList.add('col');$('colbtn').setAttribute('aria-expanded','false')}}catch(_){}
 side.addEventListener('transitionend',drawMap);
+// Excel export: Claude's download capability when present, a plain download link elsewhere
+let DL=null;(async()=>{try{if(window.claude&&typeof window.claude.use==='function')DL=await window.claude.use('downloads')}catch(_){}})();
+function toast(m){const el=$('dlmsg');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),4000)}
+$('xlsx').addEventListener('click',async e=>{if(!DL)return;e.preventDefault();const a=e.currentTarget;
+ try{const r=await fetch(a.getAttribute('href'));if(!r.ok)throw{code:'unavailable'};const b=await r.blob();
+  await DL.save({filename:a.getAttribute('download'),data:b});toast('Excel dosyası indirildi.')}
+ catch(err){const c=err&&err.code;if(c==='declined')return;toast(c==='host_unavailable'?'Bu uygulamada dosya kaydedilemiyor; sayfayı tarayıcıda açın.':'İndirme şu an yapılamadı; lütfen tekrar deneyin.')}});
 const h0=location.hash.slice(1);
 loadSite(SITES[h0]?h0:'osb');
 }
