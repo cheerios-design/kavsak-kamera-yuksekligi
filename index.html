@@ -441,7 +441,9 @@ side.addEventListener('transitionend',drawMap);
 let DL=null;(async()=>{try{if(window.claude&&typeof window.claude.use==='function')DL=await window.claude.use('downloads')}catch(_){}})();
 function toast(m){const el=$('dlmsg');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),4000)}
 $('xlsx').addEventListener('click',async e=>{if(!DL)return;e.preventDefault();const a=e.currentTarget;
- try{const r=await fetch(a.getAttribute('href'));if(!r.ok)throw{code:'unavailable'};const b=await r.blob();
+ try{let b;const r=await fetch(a.getAttribute('href'));
+  if(r.ok&&!(r.headers.get('content-type')||'').includes('text/html'))b=await r.blob();
+  else{const t=await fetch('xlsx_b64.txt');if(!t.ok)throw{code:'unavailable'};const bin=atob((await t.text()).trim());const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);b=new Blob([u])}
   await DL.save({filename:a.getAttribute('download'),data:b});toast('Excel dosyası indirildi.')}
  catch(err){const c=err&&err.code;if(c==='declined')return;toast(c==='host_unavailable'?'Bu uygulamada dosya kaydedilemiyor; sayfayı tarayıcıda açın.':'İndirme şu an yapılamadı; lütfen tekrar deneyin.')}});
 const h0=location.hash.slice(1);
